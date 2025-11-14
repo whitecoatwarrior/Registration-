@@ -1,0 +1,2613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedPlex Academy - MDCAT Preparation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a56db;
+            --secondary: #0ea5e9;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e3a8a;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --background: #f0f9ff;
+            --card-bg: #ffffff;
+            --text-primary: #1e3a8a;
+            --text-secondary: #4b5563;
+            --border-radius: 5px;
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.2s ease;
+            --compact-spacing: 3px;
+        }
+
+        .dark-mode {
+            --primary: #3b82f6;
+            --secondary: #0ea5e9;
+            --accent: #10b981;
+            --light: #1e293b;
+            --dark: #f1f5f9;
+            --background: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            position: relative;
+            font-size: 8.1px;
+            line-height: 1.1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4.86px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 6.48px;
+            border-radius: var(--border-radius);
+            margin-bottom: 6.48px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%);
+            animation: pulse 15s infinite linear;
+        }
+
+        @keyframes pulse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 4.32px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo h1 {
+            font-size: 0.972rem;
+            font-weight: 800;
+            margin-bottom: 1.62px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo p {
+            font-weight: 500;
+            font-size: 0.486rem;
+            opacity: 0.9;
+        }
+
+        .header-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-content h1 {
+            font-size: 0.648rem;
+            margin-bottom: 4.32px;
+            color: #ffd700;
+        }
+
+        .header-content p {
+            font-size: 0.486rem;
+            line-height: 1.1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Hamburger Menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 15.12px;
+            height: 15.12px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            position: absolute;
+            top: 6.48px;
+            right: 6.48px;
+            z-index: 10;
+        }
+
+        .menu-toggle span {
+            width: 15.12px;
+            height: 1.62px;
+            background: white;
+            border-radius: 1.62px;
+            transition: var(--transition);
+            position: relative;
+            transform-origin: center;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(3.24px, 3.24px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(4.32px, -4.32px);
+        }
+
+        /* Navigation Styles */
+        .nav-container {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 6.48px;
+            position: relative;
+        }
+
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4.86px;
+        }
+
+        .nav-header h2 {
+            font-size: 0.729rem;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: none;
+            width: 25.92px;
+            height: 12.96px;
+            border-radius: 12.96px;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 1.62px;
+            box-shadow: var(--shadow);
+        }
+
+        .theme-toggle span {
+            width: 9.72px;
+            height: 9.72px;
+            border-radius: 50%;
+            background: var(--primary);
+            position: absolute;
+            transition: var(--transition);
+            left: 1.62px;
+        }
+
+        .theme-toggle.dark span {
+            left: calc(100% - 11.34px);
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 2.43px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 2.43px;
+            padding: 4.05px 4.86px;
+            background: var(--card-bg);
+            border: none;
+            border-radius: var(--border-radius);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.486rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Panel Styles */
+        .panel {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 4.86px;
+            box-shadow: var(--shadow);
+            margin-bottom: 6.48px;
+            transition: var(--transition);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4.86px;
+            padding-bottom: 4.05px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .panel-title {
+            font-size: 0.648rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 2.43px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 4.86px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            margin-bottom: 4.86px;
+        }
+
+        .card:hover {
+            transform: translateY(-1.5px);
+            box-shadow: 0 2.43px 6.48px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 2.43px;
+            margin-bottom: 4.05px;
+            padding-bottom: 4.05px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 0.567rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            gap: 4.86px;
+        }
+
+        .grid-2 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .grid-3 {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        .grid-4 {
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 9.72px 0;
+            margin-top: auto;
+            font-size: 0.486rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 6.48px;
+            margin-top: 6.48px;
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6.48px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Test Card Styles */
+        .test-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .test-info {
+            flex-grow: 1;
+            margin-bottom: 4.86px;
+        }
+
+        .test-id {
+            font-weight: 700;
+            font-size: 0.567rem;
+            color: var(--primary);
+            margin-bottom: 1.62px;
+        }
+
+        .test-date {
+            font-size: 0.486rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.43px;
+            font-weight: 600;
+        }
+
+        .test-details {
+            font-size: 0.405rem;
+            color: var(--text-secondary);
+            margin-bottom: 4.05px;
+        }
+
+        .test-chapters {
+            margin-top: 4.86px;
+        }
+
+        .chapter-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .chapter-list li {
+            font-size: 0.405rem;
+            margin-bottom: 1.62px;
+            display: flex;
+            align-items: flex-start;
+            gap: 4.05px;
+        }
+
+        .chapter-list li i {
+            color: var(--accent);
+            margin-top: 0.81px;
+        }
+
+        .start-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 4.05px 6.48px;
+            font-weight: 600;
+            font-size: 0.486rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .start-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-1px);
+        }
+
+        /* Password Modal */
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .password-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .password-content {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 9.72px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 4.05px 12.15px rgba(0, 0, 0, 0.2);
+            transform: translateY(-16.2px);
+            transition: transform 0.3s ease;
+        }
+
+        .password-modal.active .password-content {
+            transform: translateY(0);
+        }
+
+        .password-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6.48px;
+            padding-bottom: 4.86px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .password-title {
+            font-size: 0.648rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 0.729rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .password-form {
+            display: flex;
+            flex-direction: column;
+            gap: 4.86px;
+        }
+
+        .form-group {
+            margin-bottom: 4.86px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 1.62px;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.486rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 4.05px 4.86px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 0.486rem;
+            background: var(--light);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1.62px rgba(26, 86, 219, 0.2);
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.486rem;
+            margin-top: 3.24px;
+            display: none;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2.43px;
+            padding: 2.43px 4.86px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 0.486rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-1px);
+        }
+
+        /* Registration Banner */
+        .registration-banner {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 8.1px;
+            border-radius: var(--border-radius);
+            margin-bottom: 6.48px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .registration-banner h3 {
+            font-size: 0.648rem;
+            margin-bottom: 2.43px;
+        }
+
+        .registration-banner p {
+            font-size: 0.486rem;
+            margin-bottom: 4.05px;
+        }
+
+        .register-btn {
+            background: white;
+            color: #10b981;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 4.05px 9.72px;
+            font-weight: 700;
+            font-size: 0.486rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .register-btn:hover {
+            background: #f0f9ff;
+            transform: translateY(-1px);
+        }
+
+        /* Reward Section */
+        .reward-section {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            padding: 8.1px;
+            border-radius: var(--border-radius);
+            margin-bottom: 6.48px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .reward-section h3 {
+            font-size: 0.648rem;
+            margin-bottom: 2.43px;
+        }
+
+        .reward-section p {
+            font-size: 0.486rem;
+            margin-bottom: 4.05px;
+        }
+
+        /* Registration Form Styles */
+        .registration-form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .registration-form-container h1 {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .registration-form-container h2 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .form-section {
+            margin-bottom: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 5px;
+        }
+
+        .form-group {
+            flex: 1 1 45%;
+            margin: 0 2.5% 5px 2.5%;
+        }
+
+        .registration-form-container label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+
+        .registration-form-container input, .registration-form-container select {
+            width: 100%;
+            padding: 4px;
+            font-size: 12px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            box-sizing: border-box;
+            height: 24px;
+        }
+
+        .registration-form-container button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            display: block;
+            margin: 10px auto;
+        }
+
+        .registration-form-container button:hover {
+            background-color: #45a049;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .payment-details {
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 20px;
+            background-color: #e8f5e9;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            font-size: 12px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        /* Loader styles */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 5px;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Payment Options */
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .payment-option {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary);
+            background-color: #f0f9ff;
+        }
+
+        .payment-option.selected {
+            border-color: var(--primary);
+            background-color: #e6f7ff;
+        }
+
+        .payment-option h4 {
+            margin: 0 0 5px 0;
+            font-size: 14px;
+            color: var(--primary);
+        }
+
+        .payment-option p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Home Page Styles */
+        .hero-section {
+            text-align: center;
+            padding: 12.15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 6.48px;
+        }
+
+        .hero-section h2 {
+            font-size: 1.296rem;
+            margin-bottom: 6.48px;
+            color: #ffd700;
+        }
+
+        .hero-section p {
+            font-size: 0.648rem;
+            margin-bottom: 6.48px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 6.48px;
+            margin-bottom: 6.48px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 9.72px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4.86px 12.15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.43rem;
+            color: var(--primary);
+            margin-bottom: 4.86px;
+        }
+
+        .feature-card h3 {
+            font-size: 0.81rem;
+            margin-bottom: 4.05px;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            font-size: 0.567rem;
+            color: var(--text-secondary);
+        }
+
+        .mdcat-structure {
+            background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+            border-left: 4.05px solid var(--primary);
+            padding: 9.72px;
+            border-radius: var(--border-radius);
+            margin-bottom: 6.48px;
+        }
+
+        .mdcat-structure h3 {
+            font-size: 0.81rem;
+            margin-bottom: 6.48px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 4.05px;
+        }
+
+        .subject-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 4.86px;
+        }
+
+        .subject-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 6.48px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .subject-card h4 {
+            font-size: 0.648rem;
+            margin-bottom: 2.43px;
+            color: var(--primary);
+        }
+
+        .subject-card p {
+            font-size: 0.486rem;
+            color: var(--text-secondary);
+        }
+
+        /* Contact Page Styles */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6.48px;
+        }
+
+        .contact-info {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 9.72px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info h3 {
+            font-size: 0.81rem;
+            margin-bottom: 6.48px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 4.05px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 4.05px;
+            margin-bottom: 4.86px;
+            font-size: 0.567rem;
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            width: 12.15px;
+        }
+
+        .contact-form {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 9.72px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form h3 {
+            font-size: 0.81rem;
+            margin-bottom: 6.48px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 4.05px;
+        }
+
+        .form-group-full {
+            margin-bottom: 4.86px;
+        }
+
+        .form-group-full label {
+            display: block;
+            margin-bottom: 1.62px;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.486rem;
+        }
+
+        .form-group-full input, .form-group-full textarea {
+            width: 100%;
+            padding: 4.05px 4.86px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 0.486rem;
+            background: var(--light);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .form-group-full textarea {
+            min-height: 97.2px;
+            resize: vertical;
+        }
+
+        .form-group-full input:focus, .form-group-full textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1.62px rgba(26, 86, 219, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .grid-3, .grid-4 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .main-nav {
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                background: var(--card-bg);
+                border-radius: var(--border-radius);
+                box-shadow: var(--shadow);
+                padding: 4.86px;
+                z-index: 100;
+                width: 129.6px;
+                display: none;
+            }
+            
+            .main-nav.active {
+                display: flex;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 4.05px;
+            }
+            
+            header {
+                padding: 4.86px;
+            }
+            
+            .logo h1 {
+                font-size: 0.81rem;
+            }
+            
+            .panel {
+                padding: 4.86px;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-bottom: 2.43px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 3.24px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 1.62px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Password Modal -->
+    <div class="password-modal" id="password-modal">
+        <div class="password-content">
+            <div class="password-header">
+                <h3 class="password-title">Enter Test Password</h3>
+                <button class="close-modal" id="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="password-form">
+                <div class="form-group">
+                    <label for="quiz-password">Password</label>
+                    <input type="password" id="quiz-password" placeholder="Enter the Test Password">
+                    <div class="error-message" id="password-error">Incorrect password. Please try again.</div>
+                </div>
+                <button class="btn btn-primary" id="submit-password">
+                    <i class="fas fa-lock-open"></i> Access Test
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <button class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <div class="logo">
+                <h1>MedPlex Academy - MDCAT Preparation</h1>
+                <p>Your Pathway to Medical Excellence</p>
+            </div>
+            
+            <div class="header-content">
+                <h1>Comprehensive MDCAT Preparation Program</h1>
+                <p>Structured test series, detailed explanations, and expert guidance for MDCAT 2025</p>
+            </div>
+        </header>
+
+        <!-- Registration Banner (without animation) -->
+        <div class="registration-banner">
+            <h3><i class="fas fa-bullhorn"></i> REGISTRATION OPEN FOR MDCAT 2025!</h3>
+            <p>Join our comprehensive test series with 3000+ conceptual MCQs and win exciting rewards!</p>
+            <button class="register-btn" id="register-now-btn">
+                <i class="fas fa-user-plus"></i> Register Now
+            </button>
+        </div>
+
+        <div class="nav-container">
+            <div class="nav-header">
+                <h2>Navigation</h2>
+                <button class="theme-toggle" id="theme-toggle">
+                    <span></span>
+                </button>
+            </div>
+            
+            <div class="main-nav" id="main-nav">
+                <button class="nav-btn active" data-tab="home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </button>
+                <button class="nav-btn" data-tab="schedule">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Test Schedule</span>
+                </button>
+                <button class="nav-btn" data-tab="registration">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Registration</span>
+                </button>
+                <button class="nav-btn" data-tab="contact">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Contact Us</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Home Tab -->
+        <div class="tab-content active" id="home-tab">
+            <div class="hero-section">
+                <h2>Welcome to MedPlex Academy</h2>
+                <p>Your premier destination for MDCAT 2025 preparation with structured test series, conceptual learning, and expert guidance.</p>
+                <button class="btn btn-primary" id="home-register-btn">
+                    <i class="fas fa-user-plus"></i> Register for Test Series
+                </button>
+            </div>
+
+            <div class="panel fade-in">
+                <div class="panel-header">
+                    <h3 class="panel-title"><i class="fas fa-info-circle"></i> About MDCAT 2025</h3>
+                </div>
+                <div class="panel-content">
+                    <p style="font-size: 0.567rem; margin-bottom: 4.86px;">
+                        The Medical and Dental College Admission Test (MDCAT) 2025 consists of 180 multiple-choice questions (MCQs) designed to assess conceptual understanding, logical reasoning, and recall abilities.
+                    </p>
+                    <div class="mdcat-structure">
+                        <h3><i class="fas fa-book"></i> MDCAT 2025 Subject Distribution</h3>
+                        <div class="subject-cards">
+                            <div class="subject-card">
+                                <h4>Biology</h4>
+                                <p>81 MCQs (45% of total)</p>
+                                <p>Conceptual & Recall Based</p>
+                            </div>
+                            <div class="subject-card">
+                                <h4>Chemistry</h4>
+                                <p>45 MCQs (25% of total)</p>
+                                <p>Logical & Conceptual Based</p>
+                            </div>
+                            <div class="subject-card">
+                                <h4>Physics</h4>
+                                <p>36 MCQs (20% of total)</p>
+                                <p>Application & Problem Solving</p>
+                            </div>
+                            <div class="subject-card">
+                                <h4>English</h4>
+                                <p>9 MCQs (5% of total)</p>
+                                <p>Grammar & Comprehension</p>
+                            </div>
+                            <div class="subject-card">
+                                <h4>Logical Reasoning</h4>
+                                <p>9 MCQs (5% of total)</p>
+                                <p>Analytical & Critical Thinking</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel fade-in">
+                <div class="panel-header">
+                    <h3 class="panel-title"><i class="fas fa-graduation-cap"></i> What We Provide</h3>
+                </div>
+                <div class="panel-content">
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <h3>Topic-wise Daily Tests</h3>
+                            <p>Daily practice tests focused on specific topics to strengthen conceptual understanding.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <h3>Chapter-wise MCQs with Explanations</h3>
+                            <p>Comprehensive question bank with detailed explanations for each chapter.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <h3>Sixth Day Full Tests</h3>
+                            <p>Comprehensive 180-question tests every sixth day based on the MDCAT 2025 syllabus.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-sticky-note"></i>
+                            </div>
+                            <h3>Comprehensive Notes</h3>
+                            <p>Well-structured notes covering all topics with important points highlighted.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3>3000+ Multi-Step MCQs</h3>
+                            <p>Extensive question bank focusing on conceptual understanding and critical thinking.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <h3>Rewards for Top Performers</h3>
+                            <p>Cash prizes for the top three performers in full course tests.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel fade-in">
+                <div class="panel-header">
+                    <h3 class="panel-title"><i class="fas fa-award"></i> Rewards for Top Performers</h3>
+                </div>
+                <div class="panel-content">
+                    <div class="reward-section">
+                        <h3><i class="fas fa-trophy"></i> Exciting Rewards for Full Course Tests!</h3>
+                        <p>Top performers in our Full Course Tests will be awarded with cash prizes:</p>
+                        <div style="display: flex; justify-content: space-around; margin-top: 4.05px;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 0.648rem; font-weight: 700; color: #ffd700;">1st Position</div>
+                                <div style="font-size: 0.486rem;">Rs. 5,000</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 0.648rem; font-weight: 700; color: #c0c0c0;">2nd Position</div>
+                                <div style="font-size: 0.486rem;">Rs. 3,000</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 0.648rem; font-weight: 700; color: #cd7f32;">3rd Position</div>
+                                <div style="font-size: 0.486rem;">Rs. 2,000</div>
+                            </div>
+                        </div>
+                        <p style="margin-top: 4.05px; font-weight: 600;">Register now to participate and win!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Schedule Tab -->
+        <div class="tab-content" id="schedule-tab">
+            <div class="panel fade-in">
+                <div class="panel-header">
+                    <h3 class="panel-title"><i class="fas fa-calendar-alt"></i> Test Schedule</h3>
+                </div>
+                
+                <div class="grid grid-3" id="test-schedule-container">
+                    <!-- Test 1 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 1</div>
+                            <div class="test-date">Date: 20 November 2025</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Stichiometry</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Vectors and Equilibrium</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Cell Structure and Function</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Subject-Verb Agreement & Pronoun Antecedent Agreement</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Logical Deduction</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="1" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 2 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 2</div>
+                            <div class="test-date">Date: 24 November 2025</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Atomic Structure</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Force and Motion</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Biomolecules</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Adverb & Gerund and Gerund Phrase</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Syllogism</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="2" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 3 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 3</div>
+                            <div class="test-date">Date: 27 November 2025</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Theories of Chemical Bonding</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Work and Energy</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Enzymes</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Infinitive And Infinitives Phrase and Preposition</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Course of Actions</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="3" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 4 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 4</div>
+                            <div class="test-date">Date: 30 November 2025</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Gas</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Rotational and Circular Motion</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Bioenergetics</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Figurative Language & Spelling Errors</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Letter and Number Series</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="4" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 5 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 5</div>
+                            <div class="test-date">Date: 4 December 2025</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Solid</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Fluid Dynamics</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Acellular Life</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Transitional Devices</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Cause and Effect</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="5" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 6 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 6</div>
+                            <div class="test-date">Date: 7 December 2025</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Liquid</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Oscillations</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Digestion</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Faulty Sentence Structure</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> True and False Belief</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="6" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 7 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 7</div>
+                            <div class="test-date">Date: 10 December 2025</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Chemical Equilibrium</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Waves</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Circulation</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Tenses</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Geometric Progression</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="7" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 8 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 8</div>
+                            <div class="test-date">Date: 13 December 2025</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Chemicals Kinetic</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Thermodynamics</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Immunity</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Active and Passive Voice</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Assumption, Conclusion, Argument and Premises</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="8" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 9 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 9</div>
+                            <div class="test-date">Date: 17 December 2025</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Thermochemistry</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Electrostatic</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Respiration</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Direct and Indirect Speech</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Logical Problems</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="9" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 10 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 10</div>
+                            <div class="test-date">Date: 21 December 2025</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Electrochemistry</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Current Electricity</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Homeostasis</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Parody, irony and satire</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Syllogism (Randomly Selected)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="10" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 11 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 11</div>
+                            <div class="test-date">Date: 23 December 2025</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> s and p - Block Elements</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Electromagnetism</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Support and Movement</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Subject-Verb Agreement & Pronoun Antecedent Agreement (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Course of Actions (Randomly Selected)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="11" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 12 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 12</div>
+                            <div class="test-date">Date: 25 December 2025</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> d and f - Block Elements: Transition Elements</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Electromagnetic Induction</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Nervous Coordination & Chemicals Coordination</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Direct and Indirect Speech (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Geometric Progression (Randomly Selected)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="12" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 13 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 13</div>
+                            <div class="test-date">Date: 28 December 2025</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Organic Compounds</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Alternating Current</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Reproduction</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Adverb & Gerund and Gerund Phrase (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> True and False Belief (Randomly Selected)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="13" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 14 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 14</div>
+                            <div class="test-date">Date: 31 December 2025</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Hydrocarbons</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Electronic</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Inheritance</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Infinitive And Infinitives Phrase and Preposition (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Letter and Number Series (Randomly Selected)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="14" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 15 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 15</div>
+                            <div class="test-date">Date: 3 January 2026</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Alkyl Halides and Amines</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Dawn of Modern Physics</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Evolution</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Faulty Sentence Structure (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Assumption, Conclusion, Argument and Premises (Randomly Selected)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="15" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 16 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 16</div>
+                            <div class="test-date">Date: 5 January 2026</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Alcohols, Phenols and Ethers</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Atomic Spectra</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Biotechnology</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Figurative Language & Spelling Errors (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Logical Problems (Randomly Selected)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="16" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 17 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 17</div>
+                            <div class="test-date">Date: 8 January 2026</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Carbonyl Compounds 1: Aldehydes and Ketones</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Nuclear Physics</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Cell Structure and Function (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Transitional Devices (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Cause and Effect (Randomly Selected)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="17" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 18 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 18</div>
+                            <div class="test-date">Date: 12 January 2026</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Carbonyl Compounds 2: Carboxylic Acids and Functional Derivatives</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Force and Motion (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Biomolecules (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Active and Passive Voice (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Logical Deduction (Randomly Selected)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="18" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 19 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 19</div>
+                            <div class="test-date">Date: 15 January 2026</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Biochemistry</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Work and Energy (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Enzymes (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Tenses (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Syllogism (Randomly Selected)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="19" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Test 20 -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Test No. 20</div>
+                            <div class="test-date">Date: 17 January 2026</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Chapters:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> <strong>Chemistry:</strong> Industrial chemistry</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Physics:</strong> Vectors and Equilibrium (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Biology:</strong> Digestion (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>English:</strong> Direct and Indirect Speech (Randomly Selected)</li>
+                                    <li><i class="fas fa-check-circle"></i> <strong>Logical Reasoning:</strong> Course of Actions (Randomly Selected)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="20" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Full Syllabus Tests -->
+                <div class="panel" style="margin-top: 6.48px; background: linear-gradient(135deg, #e0f7fa, #b2ebf2); border-left: 4.05px solid var(--primary);">
+                    <h3 class="panel-title"><i class="fas fa-book"></i> Full Syllabus Tests</h3>
+                    <div class="grid grid-2" style="margin-top: 4.86px;">
+                        <!-- Full Syllabus First Year Tests -->
+                        <div class="card test-card">
+                            <div class="test-info">
+                                <div class="test-id">Full Syllabus First Year Test 1</div>
+                                <div class="test-date">Date: 25 January 2026</div>
+                                <div class="test-details">
+                                    <p><strong>MCQs:</strong> 180</p>
+                                    <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                    <p><strong>Test Time:</strong> 7:30 PM</p>
+                                </div>
+                                <div class="test-chapters">
+                                    <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Coverage:</h4>
+                                    <ul class="chapter-list">
+                                        <li><i class="fas fa-check-circle"></i> Complete First Year Syllabus</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <button class="start-btn" data-test-id="fs1" data-test-url="#">
+                                <i class="fas fa-play"></i> Start Test
+                            </button>
+                        </div>
+                        
+                        <div class="card test-card">
+                            <div class="test-info">
+                                <div class="test-id">Full Syllabus First Year Test 2</div>
+                                <div class="test-date">Date: 30 January 2026</div>
+                                <div class="test-details">
+                                    <p><strong>MCQs:</strong> 180</p>
+                                    <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                    <p><strong>Test Time:</strong> 7:30 PM</p>
+                                </div>
+                                <div class="test-chapters">
+                                    <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Coverage:</h4>
+                                    <ul class="chapter-list">
+                                        <li><i class="fas fa-check-circle"></i> Complete First Year Syllabus</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <button class="start-btn" data-test-id="fs2" data-test-url="#">
+                                <i class="fas fa-play"></i> Start Test
+                            </button>
+                        </div>
+                        
+                        <div class="card test-card">
+                            <div class="test-info">
+                                <div class="test-id">Full Syllabus First Year Test 3</div>
+                                <div class="test-date">Date: 5 February 2026</div>
+                                <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Coverage:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> Complete First Year Syllabus</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="fs3" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <!-- Full Syllabus Second Year Tests -->
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Full Syllabus Second Year Test 1</div>
+                            <div class="test-date">Date: 15 February 2026</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Coverage:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> Complete Second Year Syllabus</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="ss1" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Full Syllabus Second Year Test 2</div>
+                            <div class="test-date">Date: 20 February 2026</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Coverage:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> Complete Second Year Syllabus</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="ss2" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Full Syllabus Second Year Test 3</div>
+                            <div class="test-date">Date: 27 February 2026</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Coverage:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> Complete Second Year Syllabus</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="ss3" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Full Course Tests -->
+            <div class="panel" style="margin-top: 6.48px; background: linear-gradient(135deg, #fef3c7, #fde68a); border-left: 4.05px solid var(--warning);">
+                <h3 class="panel-title"><i class="fas fa-trophy"></i> Full Course Tests with Rewards</h3>
+                <div class="grid grid-3" style="margin-top: 4.86px;">
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Full Course Test 1</div>
+                            <div class="test-date">Date: 1 March 2026</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Coverage:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> Complete Course Syllabus</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="fc1" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Full Course Test 2</div>
+                            <div class="test-date">Date: 7 March 2026</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Coverage:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> Complete Course Syllabus</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="fc2" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Full Course Test 3</div>
+                            <div class="test-date">Date: 15 March 2026</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Coverage:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> Complete Course Syllabus</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="fc3" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Full Course Test 4</div>
+                            <div class="test-date">Date: 19 March 2026</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Coverage:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> Complete Course Syllabus</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="fc4" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                    
+                    <div class="card test-card">
+                        <div class="test-info">
+                            <div class="test-id">Full Course Test 5</div>
+                            <div class="test-date">Date: 25 March 2026</div>
+                            <div class="test-details">
+                                <p><strong>MCQs:</strong> 180</p>
+                                <p><strong>Duration:</strong> 3.5 Hours (210 minutes)</p>
+                                <p><strong>Test Time:</strong> 7:30 PM</p>
+                            </div>
+                            <div class="test-chapters">
+                                <h4 style="font-size: 0.486rem; margin-bottom: 2.43px;">Coverage:</h4>
+                                <ul class="chapter-list">
+                                    <li><i class="fas fa-check-circle"></i> Complete Course Syllabus</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="start-btn" data-test-id="fc5" data-test-url="#">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Reward Information -->
+                <div class="reward-section" style="margin-top: 6.48px;">
+                    <h3><i class="fas fa-award"></i> Exciting Rewards for Full Course Tests!</h3>
+                    <p>Top performers in Full Course Tests will be awarded with cash prizes:</p>
+                    <div style="display: flex; justify-content: space-around; margin-top: 4.05px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 0.648rem; font-weight: 700; color: #ffd700;">1st Position</div>
+                            <div style="font-size: 0.486rem;">Rs. 5,000</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 0.648rem; font-weight: 700; color: #c0c0c0;">2nd Position</div>
+                            <div style="font-size: 0.486rem;">Rs. 3,000</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 0.648rem; font-weight: 700; color: #cd7f32;">3rd Position</div>
+                            <div style="font-size: 0.486rem;">Rs. 2,000</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 4.05px; font-weight: 600;">Register now to participate and win!</p>
+                </div>
+            </div>
+            
+            <div class="panel" style="margin-top: 6.48px; background: linear-gradient(135deg, #e0f7fa, #b2ebf2); border-left: 4.05px solid var(--primary);">
+                <h3 class="panel-title"><i class="fas fa-info-circle"></i> Important Information</h3>
+                <div style="margin-top: 4.86px;">
+                    <p style="font-size: 0.486rem; margin-bottom: 2.43px;"><strong>Test Links:</strong> The test link will be shared at 7:30 PM on the test day.</p>
+                    <p style="font-size: 0.486rem; margin-bottom: 2.43px;"><strong>Registration:</strong> Registration is open! Please register for the test session to secure your spot.</p>
+                    <p style="font-size: 0.486rem; margin-bottom: 2.43px;"><strong>Preparation:</strong> Each test is followed by preparation time for the next test.</p>
+                    <p style="font-size: 0.486rem; margin-bottom: 2.43px;"><strong>Rewards:</strong> Top performers in Full Course Tests will receive cash prizes of Rs. 5,000, Rs. 3,000, and Rs. 2,000 for 1st, 2nd, and 3rd positions respectively.</p>
+                    <p style="margin-top: 4.86px; font-weight: 600; color: var(--success); font-size: 0.486rem;">
+                        Join our test sessions and secure your future as a doctor!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- Registration Tab -->
+        <div class="tab-content" id="registration-tab">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3 class="panel-title"><i class="fas fa-user-plus"></i> Registration Form</h3>
+                </div>
+                
+                <div class="registration-form-container">
+                    <h1>MDCAT Session Registration Form</h1>
+                    
+                    <div class="form-section">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="father-name">Father Name</label>
+                                <input type="text" id="father-name" name="father-name" placeholder="Enter father's name">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="mobile">Mobile Number</label>
+                                <input type="tel" id="mobile" name="mobile" placeholder="03XX-XXXXXXX">
+                            </div>
+                            <div class="form-group">
+                                <label for="father-mobile">Father Mobile Number</label>
+                                <input type="tel" id="father-mobile" name="father-mobile" placeholder="03XX-XXXXXXX">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="example@domain.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender" name="gender">
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="metric-total">Metric Total Marks</label>
+                                <select id="metric-total" name="metric-total">
+                                    <option value="">Select Total Marks</option>
+                                    <option value="1100">1100</option>
+                                    <option value="1200">1200</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="metric-obtained">Metric Obtained Marks</label>
+                                <input type="number" id="metric-obtained" name="metric-obtained" placeholder="Enter obtained marks">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fsc-total">FSC Total Marks</label>
+                                <select id="fsc-total" name="fsc-total">
+                                    <option value="">Select Total Marks</option>
+                                    <option value="1100">1100</option>
+                                    <option value="1200">1200</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="fsc-obtained">FSC Obtained Marks</label>
+                                <input type="number" id="fsc-obtained" name="fsc-obtained" placeholder="Enter obtained marks">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="province">Province</label>
+                                <select id="province" name="province">
+                                    <option value="">Select Province</option>
+                                    <option value="punjab">Punjab</option>
+                                    <option value="sindh">Sindh</option>
+                                    <option value="kpk">Khyber Pakhtunkhwa</option>
+                                    <option value="balochistan">Balochistan</option>
+                                    <option value="gb">Gilgit-Baltistan</option>
+                                    <option value="ajk">Azad Jammu & Kashmir</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="district">District</label>
+                                <input type="text" id="district" name="district" placeholder="Enter your district">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button id="register-btn">Next: Payment Details</button>
+                </div>
+                
+                <div id="payment-form" class="hidden">
+                    <h1>Payment Details</h1>
+                    
+                    <div class="payment-details">
+                        <p><strong>Please send payment to the following account:</strong></p>
+                        <p>Name: Sohail Ahmad</p>
+                        <p>Account Type: Jazzcash</p>
+                        <p>Mobile Number: 03299077817</p>
+                        
+                        <div class="payment-options">
+                            <div class="payment-option" data-amount="1000">
+                                <h4>Full Access Package - Rs. 1000</h4>
+                                <p>Includes English Grammars, Logical Reasoning, All Content, and 3 Month Time Table Managed Session</p>
+                            </div>
+                            <div class="payment-option" data-amount="500">
+                                <h4>Standard Package - Rs. 500</h4>
+                                <p>Includes 70 Tests, Notes, and Other Resources</p>
+                            </div>
+                            <div class="payment-option" data-amount="300">
+                                <h4>Financial Assistance Package - Rs. 300</h4>
+                                <p>For students with financial constraints. Full details required and must be sent to WhatsApp: 03000047325</p>
+                            </div>
+                        </div>
+                        
+                        <p id="selected-package">Selected Package: None</p>
+                        <p id="selected-amount">Required Amount: Rs. 0</p>
+                    </div>
+                    
+                    <div class="form-section">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="amount-paid">Amount Paid</label>
+                                <input type="number" id="amount-paid" name="amount-paid" placeholder="Enter amount paid" min="300">
+                            </div>
+                            <div class="form-group">
+                                <label for="transaction-id">Transaction ID</label>
+                                <input type="text" id="transaction-id" name="transaction-id" placeholder="Enter transaction ID">
+                            </div>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="acknowledge" name="acknowledge">
+                            <label for="acknowledge">I acknowledge that I have sent the payment to the specified account</label>
+                        </div>
+                        
+                        <p style="font-size: 10px; color: #666; text-align: center;">
+                            Note: For the Rs. 300 option, you must contact us on WhatsApp (03000047325) with your details.
+                        </p>
+                    </div>
+                    
+                    <button id="payment-btn">
+                        Submit Payment & Registration
+                        <div id="loader" class="loader"></div>
+                    </button>
+                </div>
+                
+                <div id="success-message" class="hidden success-message">
+                    <h2>Registration Submitted!</h2>
+                    <p>Your registration has been submitted successfully for verification.</p>
+                    <p>We will verify your payment and details soon and send a confirmation email.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Tab -->
+        <div class="tab-content" id="contact-tab">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3 class="panel-title"><i class="fas fa-phone-alt"></i> Contact Us</h3>
+                </div>
+                <div class="panel-content">
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <h3><i class="fas fa-info-circle"></i> Contact Information</h3>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span>WhatsApp: 03000047325 / 03247012882</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>Email: info@medplexacademy.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Address: MedPlex Academy, Pakistan</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Available: 9:00 AM - 10:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="contact-form">
+                            <h3><i class="fas fa-comment-dots"></i> Send Us a Message</h3>
+                            <form id="contact-form">
+                                <div class="form-group-full">
+                                    <label for="contact-name">Your Name</label>
+                                    <input type="text" id="contact-name" name="contact-name" placeholder="Enter your name">
+                                </div>
+                                <div class="form-group-full">
+                                    <label for="contact-email">Your Email</label>
+                                    <input type="email" id="contact-email" name="contact-email" placeholder="Enter your email">
+                                </div>
+                                <div class="form-group-full">
+                                    <label for="contact-subject">Subject</label>
+                                    <input type="text" id="contact-subject" name="contact-subject" placeholder="Enter subject">
+                                </div>
+                                <div class="form-group-full">
+                                    <label for="contact-message">Message</label>
+                                    <textarea id="contact-message" name="contact-message" placeholder="Enter your message"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 MedPlex Academy. All rights reserved.</p>
+                <p>Developed with <i class="fas fa-heart" style="color: #ff6b6b;"></i> for aspiring medical students</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Global variables for password modal
+            let currentTest = null;
+
+            // Initialize the application
+            initApp();
+            
+            function initApp() {
+                // Set up event listeners
+                setupEventListeners();
+                
+                // Apply animations
+                applyAnimations();
+            }
+            
+            function setupEventListeners() {
+                // Hamburger menu toggle
+                document.getElementById('menu-toggle').addEventListener('click', toggleMenu);
+                
+                // Theme toggle
+                document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+                
+                // Password modal events
+                document.getElementById('close-modal').addEventListener('click', closePasswordModal);
+                document.getElementById('submit-password').addEventListener('click', submitPassword);
+                document.getElementById('quiz-password').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        submitPassword();
+                    }
+                });
+                
+                // Close modal when clicking outside
+                document.getElementById('password-modal').addEventListener('click', (e) => {
+                    if (e.target.id === 'password-modal') {
+                        closePasswordModal();
+                    }
+                });
+                
+                // Start test buttons
+                const startButtons = document.querySelectorAll('.start-btn');
+                startButtons.forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const testId = e.currentTarget.getAttribute('data-test-id');
+                        const testUrl = e.currentTarget.getAttribute('data-test-url');
+                        openPasswordModal(testId, testUrl);
+                    });
+                });
+                
+                // Register buttons
+                document.getElementById('register-now-btn').addEventListener('click', openRegistration);
+                document.getElementById('home-register-btn').addEventListener('click', openRegistration);
+                
+                // Navigation tab switching
+                document.querySelectorAll('.nav-btn').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const tabId = e.currentTarget.getAttribute('data-tab');
+                        
+                        // Update active nav button
+                        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                        e.currentTarget.classList.add('active');
+                        
+                        // Show selected tab
+                        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+                        document.getElementById(`${tabId}-tab`).classList.add('active');
+                    });
+                });
+                
+                // Registration form functionality
+                setupRegistrationForm();
+                
+                // Contact form functionality
+                setupContactForm();
+            }
+            
+            function setupRegistrationForm() {
+                // Store registration data globally after the first step
+                let registrationData = {};
+                let selectedPackage = null;
+
+                // **IMPORTANT:** Using the newly provided Google Apps Script Web App URL
+                const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxdJ9QIJd_M4MM-3Gi7eVFg1q0_s2L-Yv1HPR-0NGaqDt3uvMzcFjOVkrC83YUcUJ9z/exec';
+
+                const registerBtn = document.getElementById('register-btn');
+                const paymentBtn = document.getElementById('payment-btn');
+                const loader = document.getElementById('loader');
+
+                // Payment option selection
+                document.querySelectorAll('.payment-option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        // Remove selected class from all options
+                        document.querySelectorAll('.payment-option').forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+                        
+                        // Add selected class to clicked option
+                        this.classList.add('selected');
+                        
+                        // Update selected package info
+                        selectedPackage = {
+                            amount: this.getAttribute('data-amount'),
+                            name: this.querySelector('h4').textContent
+                        };
+                        
+                        document.getElementById('selected-package').textContent = `Selected Package: ${selectedPackage.name}`;
+                        document.getElementById('selected-amount').textContent = `Required Amount: Rs. ${selectedPackage.amount}`;
+                    });
+                });
+
+                registerBtn.addEventListener('click', function() {
+                    const requiredFields = [
+                        'name', 'father-name', 'mobile', 'father-mobile', 'email', 
+                        'gender', 'metric-total', 'metric-obtained', 'fsc-total', 
+                        'fsc-obtained', 'province', 'district'
+                    ];
+                    
+                    let isValid = true;
+                    registrationData = {}; // Clear previous data
+                    
+                    requiredFields.forEach(fieldId => {
+                        const field = document.getElementById(fieldId);
+                        if (!field.value) {
+                            isValid = false;
+                            field.style.borderColor = 'red';
+                        } else {
+                            field.style.borderColor = '#ccc';
+                            // Store valid data
+                            registrationData[fieldId] = field.value;
+                        }
+                    });
+                    
+                    if (isValid) {
+                        document.getElementById('registration-form').classList.add('hidden');
+                        document.getElementById('payment-form').classList.remove('hidden');
+                    } else {
+                        alert('Please fill in all required fields.');
+                    }
+                });
+                
+                paymentBtn.addEventListener('click', function() {
+                    const amountPaidField = document.getElementById('amount-paid');
+                    const transactionIdField = document.getElementById('transaction-id');
+                    const acknowledgeCheckbox = document.getElementById('acknowledge');
+                    
+                    const amountPaid = amountPaidField.value;
+                    const transactionId = transactionIdField.value;
+                    const acknowledge = acknowledgeCheckbox.checked;
+                    
+                    if (!selectedPackage) {
+                        alert('Please select a payment package.');
+                        return;
+                    }
+                    
+                    if (!amountPaid || !transactionId || !acknowledge) {
+                        alert('Please fill in all payment details and acknowledge the payment.');
+                        return;
+                    }
+
+                    if (parseInt(amountPaid) < parseInt(selectedPackage.amount)) {
+                        alert(`Minimum payment amount for this package is Rs. ${selectedPackage.amount}.`);
+                        return;
+                    }
+
+                    // Disable button and show loader
+                    paymentBtn.disabled = true;
+                    loader.style.display = 'inline-block';
+
+                    // Add payment data and timestamp to the registration object
+                    registrationData['amount-paid'] = amountPaid;
+                    registrationData['transaction-id'] = transactionId;
+                    registrationData['acknowledge'] = acknowledge ? 'Yes' : 'No'; 
+                    registrationData['selected-package'] = selectedPackage.name;
+                    registrationData['package-amount'] = selectedPackage.amount;
+                    registrationData['timestamp'] = new Date().toISOString(); 
+
+                    // --- Send Data to Google Apps Script ---
+                    const formBody = new URLSearchParams(registrationData).toString();
+
+                    fetch(WEB_APP_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded'
+                        },
+                        body: formBody
+                    })
+                    .then(response => {
+                        // Check if the response indicates success (status 200 is default for success in Apps Script)
+                        if (response.ok) {
+                            document.getElementById('payment-form').classList.add('hidden');
+                            document.getElementById('success-message').classList.remove('hidden');
+                        } else {
+                            // This catches HTTP errors like 404, 500, etc.
+                            throw new Error('Server responded with an error status.');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error sending data:', error);
+                        alert('An error occurred while submitting. Please try again. Check the console for details.');
+                    })
+                    .finally(() => {
+                        // Re-enable button and hide loader regardless of success or failure
+                        paymentBtn.disabled = false;
+                        loader.style.display = 'none';
+                    });
+                });
+            }
+            
+            function setupContactForm() {
+                document.getElementById('contact-form').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your message! We will get back to you soon.');
+                    this.reset();
+                });
+            }
+            
+            function openRegistration() {
+                // Switch to registration tab
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelector('[data-tab="registration"]').classList.add('active');
+                
+                document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+                document.getElementById('registration-tab').classList.add('active');
+            }
+            
+            function toggleMenu() {
+                const menuToggle = document.getElementById('menu-toggle');
+                const mainNav = document.getElementById('main-nav');
+                
+                menuToggle.classList.toggle('active');
+                mainNav.classList.toggle('active');
+            }
+            
+            function toggleTheme() {
+                const themeToggle = document.getElementById('theme-toggle');
+                document.body.classList.toggle('dark-mode');
+                themeToggle.classList.toggle('dark');
+                saveToLocalStorage('darkMode', document.body.classList.contains('dark-mode'));
+            }
+            
+            function openPasswordModal(testId, testUrl) {
+                currentTest = { id: testId, url: testUrl };
+                document.getElementById('password-modal').classList.add('active');
+                document.getElementById('quiz-password').value = '';
+                document.getElementById('password-error').style.display = 'none';
+                document.getElementById('quiz-password').focus();
+            }
+            
+            function closePasswordModal() {
+                document.getElementById('password-modal').classList.remove('active');
+                currentTest = null;
+            }
+            
+            function submitPassword() {
+                const passwordInput = document.getElementById('quiz-password');
+                const enteredPassword = passwordInput.value.trim();
+                const errorElement = document.getElementById('password-error');
+                
+                if (enteredPassword === "Dr Hira Usman") {
+                    // Password is correct, open the test URL
+                    // In a real implementation, you would open the actual test URL
+                    // For now, we'll just show an alert
+                    alert(`Test ${currentTest.id} password is correct! In a real implementation, this would open the test.`);
+                    closePasswordModal();
+                } else {
+                    // Password is incorrect
+                    errorElement.style.display = 'block';
+                    passwordInput.focus();
+                }
+            }
+            
+            function applyAnimations() {
+                const elements = document.querySelectorAll('.panel, .card, .nav-btn');
+                
+                elements.forEach((element, index) => {
+                    setTimeout(() => {
+                        element.classList.add('fade-in');
+                    }, index * 50);
+                });
+            }
+            
+            function saveToLocalStorage(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                } catch (e) {
+                    console.error('Error saving to localStorage:', e);
+                }
+            }
+            
+            function getFromLocalStorage(key) {
+                try {
+                    const value = localStorage.getItem(key);
+                    return value ? JSON.parse(value) : null;
+                } catch (e) {
+                    console.error('Error reading from localStorage:', e);
+                    return null;
+                }
+            }
+            
+            // Load dark mode setting
+            const darkMode = getFromLocalStorage('darkMode');
+            if (darkMode) {
+                document.body.classList.add('dark-mode');
+                document.getElementById('theme-toggle').classList.add('dark');
+            }
+        });
+    </script>
+</body>
+</html>
